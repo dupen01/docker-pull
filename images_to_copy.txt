@@ -45,3 +45,6 @@
 
 # 2026-07-07
 # rustfs/rustfs
+
+
+oven/bun:1-slim bun:1-slim
