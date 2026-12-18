@@ -1,5 +1,6 @@
 import os
 import re
+import subprocess
 import sys
 
 image_lines = open("images_to_copy.txt").readlines()
@@ -52,9 +53,12 @@ for line in image_lines:
     -t {target_img_fullname} \
     --builder=container \
     --platform=linux/amd64,linux/arm64 \
+    --provenance=false \
+    --sbom=false \
     --push \
     -f {dockerfile_path} ."""
-    os.system(f"echo {build_cmd_v2}")
-    ret = os.system(build_cmd_v2)
-    if ret != 0:
-        sys.exit(ret >> 8)
+
+    subprocess.run(f"echo {build_cmd_v2}", check=True)
+    result = subprocess.run(build_cmd_v2, shell=True, check=True)
+    if result.returncode != 0:
+        sys.exit(result.returncode)
