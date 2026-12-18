@@ -58,7 +58,7 @@ for line in image_lines:
     --push \
     -f {dockerfile_path} ."""
 
-    subprocess.run(f"echo {build_cmd_v2}", check=True)
+    subprocess.run(["echo", build_cmd_v2], check=True)
     result = subprocess.run(build_cmd_v2, shell=True, check=True)
     if result.returncode != 0:
         sys.exit(result.returncode)
